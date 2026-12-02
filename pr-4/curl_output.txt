@@ -1,0 +1,54 @@
+=== POST create device 1 ===
+HTTP/1.1 201 Created
+Content-Type: application/json
+Date: Wed, 02 Dec 2026 11:17:30 GMT
+Content-Length: 164
+
+{"id":"dev-1e1cd21b","name":"Main Thermal Sensor","ip_address":"192.168.1.50","type":"sensor","status":"online","updated_at":"2026-12-02T13:17:30.316040064+02:00"}
+
+
+=== POST create device 2 ===
+HTTP/1.1 201 Created
+Content-Type: application/json
+Date: Wed, 02 Dec 2026 11:17:30 GMT
+Content-Length: 158
+
+{"id":"dev-c41f5e6c","name":"Core Gateway","ip_address":"192.168.1.1","type":"gateway","status":"offline","updated_at":"2026-12-02T13:17:30.324969726+02:00"}
+
+
+=== GET list ===
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Wed, 02 Dec 2026 11:17:30 GMT
+Content-Length: 324
+
+[{"id":"dev-1e1cd21b","name":"Main Thermal Sensor","ip_address":"192.168.1.50","type":"sensor","status":"online","updated_at":"2026-12-02T13:17:30.316040064+02:00"},{"id":"dev-c41f5e6c","name":"Core Gateway","ip_address":"192.168.1.1","type":"gateway","status":"offline","updated_at":"2026-12-02T13:17:30.324969726+02:00"}]
+
+
+=== GET unknown id -> 404 ===
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=utf-8
+X-Content-Type-Options: nosniff
+Date: Wed, 02 Dec 2026 11:17:30 GMT
+Content-Length: 17
+
+device not found
+
+
+=== POST validation error (missing fields) -> 400 ===
+HTTP/1.1 400 Bad Request
+Content-Type: text/plain; charset=utf-8
+X-Content-Type-Options: nosniff
+Date: Wed, 02 Dec 2026 11:17:30 GMT
+Content-Length: 52
+
+fields 'name', 'ip_address' and 'type' are required
+
+
+=== GET by valid id ===
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Wed, 02 Dec 2026 11:17:33 GMT
+Content-Length: 164
+
+{"id":"dev-1e1cd21b","name":"Main Thermal Sensor","ip_address":"192.168.1.50","type":"sensor","status":"online","updated_at":"2026-12-02T13:17:30.316040064+02:00"}
